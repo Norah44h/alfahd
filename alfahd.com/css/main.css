@@ -83,22 +83,6 @@ header {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-@media (max-width: 768px) {  /* تجاوب الهيدر مع الجوال */
-    header {
-        flex-direction: column;
-        padding: 10px;
-    }
-    header nav ul {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin-top: 15px;
-    }
-    header nav ul li a {
-        font-size: 18px !important;
-    }
-}
-
 /* تنسيق القائمة داخل الهيدر وتوسيطها */
 header nav {
     margin: 0 auto; 
@@ -124,16 +108,21 @@ header nav ul li a:hover {
 }
 
 .header-date span {
-    color: #000000 !important;
+    color: #525252 !important;
     font-size: 20px !important;
 }
 
 /* تنسيق شريط الفوتر السفلي الأصلي */
 footer {
-    background: #0c572b;
-    color: #000000;
+    border-radius: 0px 0px 30px 30px; 
+    background: #e5e5e5;
+    color: #000000  !important;
     padding: 15px 35px;
     text-align: center;
+}
+
+footer p {
+    color: #000000 !important;
 }
 
 /* تنسيق قائمة الروابط الفرعية داخل الفوتر */
@@ -147,7 +136,7 @@ footer ul {
 
 /* روابط الفوتر */
 footer ul li a {
-    color: #ffffff;
+    color: #000000; 
     font-size: 15px;
 }
 
