@@ -2,6 +2,12 @@
    1. إعادة الضبط للموقع
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+html {
+    scroll-behavior: smooth; /* التوافقية السلسة للتنقل */
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +17,7 @@
 body {
     direction: rtl;
     text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Cairo', sans-serif; /* تطبيق الخط المختار */
     background-color: #ffffff;
     color: #000000;
     line-height: 1.6; 
@@ -37,8 +43,8 @@ h1, h2, h3 {
     margin-bottom: 15px;
 }
 
-h1 { font-size: 32px; }
-h2 { font-size: 24px; color: #007A33; }
+h1 { font-size: 30x; }
+h2 { font-size: 24px; }
 h3 { font-size: 18px; }
 
 a {
@@ -68,13 +74,29 @@ footer p {
    ========================================================================== */
 
 header {
-    border-radius: 0px 50px;
-    background-color: #0c572b;
-    padding: 15px 40px; 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.08); 
+    border-radius: 0px 0px 30px 30px; 
+    background: #e5e5e5; 
+    padding: 15px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {  /* تجاوب الهيدر مع الجوال */
+    header {
+        flex-direction: column;
+        padding: 10px;
+    }
+    header nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 15px;
+    }
+    header nav ul li a {
+        font-size: 18px !important;
+    }
 }
 
 /* تنسيق القائمة داخل الهيدر وتوسيطها */
@@ -89,32 +111,28 @@ header nav ul {
 }
 
 header nav ul li a {
-    color: #ffffff !important; 
+    color: #000000 !important; 
     padding: 4px 4px ; 
-    font-weight: bold;
     font-size: 25px;
     position: relative;
     transition: color 0.3s ease;
 }
 
 header nav ul li a:hover {
-    color: #FFCC00 !important;
     border-bottom: 3px solid #cfa604; 
     border-radius: 0 0 3px 3px;
 }
 
 .header-date span {
-    color: #ffffff !important;
-    font-size: 18px !important;
-    font-weight: bold;
+    color: #000000 !important;
+    font-size: 20px !important;
 }
 
 /* تنسيق شريط الفوتر السفلي الأصلي */
 footer {
-    background-color: #0c572b;
-    color: #ffffff;
-    border-radius: 0px 50px;
-    padding: 30px 20px;
+    background: #0c572b;
+    color: #000000;
+    padding: 15px 35px;
     text-align: center;
 }
 
@@ -261,6 +279,42 @@ section > p {
     height: auto;
 }
 
+.partners-scroll-container {
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth; 
+    scroll-snap-type: x mandatory;
+    padding-bottom: 40px; 
+    margin-bottom: 20px;
+}
+
+.partners-wrapper {
+    display: flex;
+    gap: 30px;
+}
+
+.partners-wrapper img {
+    scroll-snap-align: start; /* يحدد نقطة التوقف لكل صورة */
+    height: 100px;
+    flex-shrink: 0;
+}
+
+/* تنسيق شريط التمرير */
+.partners-scroll-container::-webkit-scrollbar {
+    height: 16px; /* ارتفاع الشريط */
+}
+
+.partners-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1; /* لون خلفية مسار الشريط */
+    border-radius: 25px;
+}
+
+.partners-scroll-container::-webkit-scrollbar-thumb {
+    background-color: #0c572b; 
+    border-radius: 25px;
+}
+
+
 /* ==========================================================================
    5. تنسيق صفحة معلومات الاتصال 
    ========================================================================== */
@@ -405,7 +459,32 @@ section > p {
     line-height: 1.8;
 }
 
-/* الحاوية الكبرى للدوائر تنسيق الدوائر المترابطة للقيم الاستراتيجية */
+.info-item {
+    display: flex; 
+    align-items: stretch; /* الخط سيمتد ليغطي طول النص تلقائياً */
+    gap: 20px;
+    margin-bottom: 40px; 
+}
+
+.info-item h3 {
+    width: 100px; 
+    flex-shrink: 0;
+    margin: 0;
+    text-align: right; /* جعل العنوان في طرف اليمين */
+}
+
+.separator {
+    width: 2px; /* عرض الخط */
+    background-color: black; 
+    flex-shrink: 0;
+}
+
+.info-item p {
+    margin: 0;
+    flex-grow: 1; 
+    text-align: justify; /* تنسيق النص بشكل مرتب */
+}
+
 
 /* الحاوية الكبرى للدوائر */
 .values-container {
@@ -452,11 +531,6 @@ section > p {
 .value-circle.yellow-border {
     border: 5px solid #FFCC00;
     color: #FFCC00;
-}
-
-.value-circle.dark-green-border {
-    border: 5px solid #0c572b;
-    color: #0c572b;
 }
 
 /* الامتلاء بلون الدائرة وصعود الدائرة للأمام */
@@ -517,60 +591,56 @@ section > p {
 }
 
 /* ==========================================================================
-   7. تنسيق لوحة الإنجازات والأوسمة 
+   7. تنسيق لوحة الإنجازات 
    ========================================================================== */
 
-/* تنسيقات الانجاز الاول المطور */
+/* تنسيقات الانجاز الاول */
 .achievement-top-row {
     margin-bottom: 50px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row; /* هذا هو التعديل الأهم */
+    align-items: center; /* توسيط عمودي */
+    justify-content: center; /* توسيط أفقي */
+    gap: 20px;
 }
 
-/* حاوية الرمز الإنشائي بالكامل */
-.quality-badge-wrapper {
-    position: relative;
-    width: 240px; 
-    height: 240px; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/*  النجمة  */
+/* النجمة */
 .gold-star {
-    font-size: 220px; 
-    color: #FFCC00; 
-    line-height: 1;
-    position: relative;
+    width: 120px; 
+    height: 120px;
+    background-color: #FFCC00;
+    clip-path: polygon(
+        50% 0%,    /* القمة العلوية */
+        61% 35%,   /* زاوية داخلية يمين عليا */
+        98% 35%,   /* الطرف اليمين */
+        68% 57%,   /* زاوية داخلية يمين */
+        79% 91%,   /* طرف يمين أسفل */
+        50% 70%,   /* الزاوية الداخلية السفلية */
+        21% 91%,   /* طرف يسار أسفل */
+        32% 57%,   /* زاوية داخلية يسار */
+        2% 35%,    /* الطرف اليسار */
+        39% 35%    /* زاوية داخلية يسار عليا */
+    );
     display: flex;
     align-items: center;
     justify-content: center;
-    -webkit-text-stroke: 2px #cc9900; 
+    position: relative;
 }
 
-/* الرقم في وسط النجمة */
+/* الرقم */
 .badge-number {
-    position: absolute;
-    color: #000000 !important; 
-    font-size: 25px !important; 
+    color: #000 !important;
+    font-size: 25px !important;
     font-weight: bold;
-    font-family: sans-serif;
-    -webkit-text-stroke: 0px transparent; 
-    top: 55%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
 }
 
-/* نص الجودة أسفل النجمة */
+/* نص الجودة */
 .badge-caption {
-    margin-top: 1px;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 20px;
     color: #444444;
 }
+
 
 /*  تنسيقات الانجاز الثاني والثالث  */
 .achievement-bottom-row {
@@ -652,30 +722,39 @@ section > p {
     gap: 15px; 
 }
 
-/* التنسيق المشترك لأسطر القائمة */
-.concrete-sector ul li, .fire-fighting-sector ul li {
-    font-size: 18px;
-    line-height: 1.4;
-    color: #313131;
-    text-align: center;
-    padding: 20px 20px;
-    background-color: #fffdf7; 
-    border-radius: 4px;
-    max-width: 750px; 
-    margin: 0 auto; 
-    width: 100%;
+.service-item {
+    display: flex;
+    align-items: stretch; /* الخط سيمتد ليغطي طول النص تلقائياً */
+    gap: 20px;
+    margin-bottom: 40px;
+    direction: rtl; 
 }
 
-/* إبراز العناوين الداخلية للخدمات */
-.concrete-sector ul li strong, .fire-fighting-sector ul li strong {
-    font-size: 19px;
-    display: inline-block;
-    margin-left: 5px;
+.service-item h3 {
+    width: 250px; 
+    flex-shrink: 0;
+    margin: 0;
+    text-align: right; 
+    color: #0c572b;
+    font-size: 1.2rem;
 }
 
-.concrete-sector ul li, .fire-fighting-sector ul li {
-    border-right: 4px solid #FFCC00; 
+.service-separator {
+    width: 2px;
+    background-color: black;
+    flex-shrink: 0;
 }
-.concrete-sector ul li strong, .fire-fighting-sector ul li strong {
-    color: #007A33;
+
+.service-item p {
+    margin: 0;
+    flex-grow: 1;
+    text-align: right; 
+    line-height: 1.6;
+}
+
+/* توسيط كل السيكشنات المحددة دفعة واحدة */
+.fire-fighting-sector, .concrete-sector, .info-section {
+    max-width: 900px; 
+    margin: 0 auto;   
+    padding: 0 20px; 
 }
